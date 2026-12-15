@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV — Emmanuel BOLOSI</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --nuit: #0d1726; --encre: #16202e; --texte: #3d4653; --discret: #747e8b; --ligne: #dfe3e8; --accent: #2f6db5; --pale: #f3f5f8; }
+  @page { size: A4; margin: 0; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; color: var(--texte); background: #d9dde3; font-size: 9.6pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .feuille { width: 210mm; min-height: 297mm; margin: 24px auto; background: #fff; box-shadow: 0 4px 30px rgba(0,0,0,.15); display: grid; grid-template-columns: 64mm 1fr; grid-template-rows: auto 1fr; }
+
+  /* En-tête */
+  header { grid-column: 1 / -1; background: var(--nuit); color: #fff; padding: 11mm 13mm 9mm; }
+  header h1 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; font-size: 27pt; line-height: 1.05; letter-spacing: -.01em; }
+  .accroche { margin-top: 2.5mm; font-size: 11pt; color: #c9d6e6; }
+  .accroche strong { color: #fff; font-weight: 600; }
+
+  /* Colonne gauche */
+  aside { background: var(--pale); padding: 8mm 7mm 8mm 13mm; }
+  main { padding: 8mm 13mm 8mm 9mm; }
+  h2 { font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; color: var(--accent); margin: 0 0 2.6mm; padding-bottom: 1.4mm; border-bottom: 1px solid var(--ligne); }
+  aside h2 { margin-top: 5mm; } aside h2:first-child { margin-top: 0; }
+  main h2 { margin-top: 4.6mm; } main h2:first-child { margin-top: 0; }
+  .contact { list-style: none; }
+  .contact li { margin-bottom: 1.8mm; font-size: 8.8pt; overflow-wrap: anywhere; }
+  .contact span { display: block; font-size: 7pt; text-transform: uppercase; letter-spacing: .1em; color: var(--discret); }
+  .contact a { color: var(--encre); text-decoration: none; }
+  .groupe { margin-bottom: 2.2mm; }
+  .groupe strong { display: block; color: var(--encre); font-size: 9pt; margin-bottom: .6mm; }
+  .groupe p { font-size: 8.6pt; }
+  .liste-simple { list-style: none; }
+  .liste-simple li { padding-left: 3.4mm; position: relative; margin-bottom: .9mm; font-size: 8.8pt; }
+  .liste-simple li::before { content: ""; position: absolute; left: 0; top: .62em; width: 1.8mm; height: 1px; background: var(--accent); }
+
+  /* Colonne principale */
+  .profil { font-size: 9.6pt; color: #333c48; }
+  .ligne { margin-bottom: 2.6mm; }
+  .ligne-haut { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .ligne-haut strong { color: var(--encre); font-size: 10pt; }
+  .date { flex-shrink: 0; font-size: 8.4pt; color: var(--accent); font-weight: 600; }
+  .lieu { font-size: 8.8pt; color: var(--discret); margin-bottom: .6mm; }
+  .ligne ul { margin: .6mm 0 0 4mm; }
+  .ligne li { margin-bottom: .4mm; }
+  .certifs { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; }
+  .pied { margin-top: 4mm; padding-top: 2.6mm; border-top: 1px solid var(--ligne); font-size: 8.4pt; color: var(--discret); }
+  .pied a { color: var(--accent); text-decoration: none; }
+
+  @media print {
+    body { background: #fff; }
+    .feuille { margin: 0; box-shadow: none; height: 297mm; overflow: hidden; }
+    .ui-edition { display: none !important; }
+    [contenteditable] { outline: none !important; background: none !important; }
+  }
+  @media screen and (max-width: 820px) { .feuille { zoom: .5; } }
+
+  /* Mode édition (invisible pour les visiteurs) */
+  .barre-edition { position: fixed; right: 20px; bottom: 20px; z-index: 10; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .barre-edition .boutons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+  .barre-edition button { font: 600 13px "Helvetica Neue", Arial, sans-serif; padding: 9px 16px; border-radius: 4px; border: 1px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .barre-edition button.principal { background: var(--accent); color: #fff; }
+  .barre-edition .info { font-size: 12px; color: var(--discret); background: rgba(255,255,255,.95); padding: 4px 8px; border-radius: 4px; }
+  .mode-edition [contenteditable="true"] { outline: 1px dashed #9db0c8; outline-offset: 2px; cursor: text; }
+  .mode-edition [contenteditable="true"]:focus { outline: 2px solid #4a78b5; }
+</style>
+</head>
+<body>
+
+<div class="feuille" id="cv">
+
+  <header>
+    <h1 data-edit>Emmanuel BOLOSI</h1>
+    <p class="accroche" data-edit><strong>Étudiant en BTS SIO — 1re année, option SISR visée.</strong> Recherche d'un stage en systèmes et réseaux.</p>
+  </header>
+
+  <aside>
+    <h2>Contact</h2>
+    <ul class="contact" data-edit>
+      <li><span>E-mail</span><a href="mailto:efbolosi@gmail.com">efbolosi@gmail.com</a></li>
+      <li><span>Téléphone</span><a href="tel:0635034972">06 35 03 49 72</a></li>
+      <li><span>Localisation</span>Suresnes (92)</li>
+      <li><span>Portfolio</span><a href="https://efbolosi.github.io/portfolio.html">efbolosi.github.io/portfolio.html</a></li>
+    </ul>
+
+    <h2>Compétences techniques</h2>
+    <div class="groupe">
+      <strong data-edit>Systèmes</strong>
+      <p data-edit>Linux Debian, machines virtuelles (VirtualBox), utilisateurs et droits, APT, SSH</p>
+    </div>
+    <div class="groupe">
+      <strong data-edit>Réseaux</strong>
+      <p data-edit>Adressage IPv4, masques et CIDR, sous-réseaux, DHCP, DNS, diagnostic (ping, traceroute)</p>
+    </div>
+    <div class="groupe">
+      <strong data-edit>Parc informatique</strong>
+      <p data-edit>GLPI : inventaire, tickets, suivi des interventions. Préparation de postes, support utilisateurs</p>
+    </div>
+    <div class="groupe">
+      <strong data-edit>Web</strong>
+      <p data-edit>HTML, JavaScript, Python, Git</p>
+    </div>
+    <div class="groupe">
+      <strong data-edit>Intelligence artificielle</strong>
+      <p data-edit>Claude Code, ChatGPT : aide au diagnostic, procédures et scripts, avec un regard critique</p>
+    </div>
+
+    <h2>Savoir-être</h2>
+    <ul class="liste-simple" data-edit>
+      <li>Rigueur et organisation</li>
+      <li>Autonomie et curiosité technique</li>
+      <li>Travail en équipe</li>
+      <li>Sens du service client</li>
+      <li>Ponctualité et fiabilité</li>
+    </ul>
+
+    <h2>Langues</h2>
+    <ul class="liste-simple" data-edit>
+      <li>Français : courant</li>
+      <li>Anglais : niveau à préciser</li>
+    </ul>
+  </aside>
+
+  <main>
+    <h2>Profil</h2>
+    <p class="profil" data-edit>Étudiant en 1re année de BTS SIO, je me destine à l'option SISR (Solutions d'Infrastructure, Systèmes et Réseaux). J'ai mis en place des machines virtuelles sous Debian, travaillé l'adressage IPv4 et la gestion de parc avec GLPI, et créé mon propre site web. Mes emplois d'été en grande distribution m'ont appris la rigueur, le travail en équipe et le sens du service.</p>
+
+    <h2>Formation</h2>
+    <div data-edit>
+      <div class="ligne">
+        <div class="ligne-haut"><strong>BTS SIO — Services Informatiques aux Organisations</strong><span class="date">Depuis 09/2026</span></div>
+        <div class="lieu">Lycée Paul Lapie, Courbevoie (92) · 1re année, option SISR visée</div>
+      </div>
+      <div class="ligne">
+        <div class="ligne-haut"><strong>Baccalauréat STMG — mention Assez Bien</strong><span class="date">2023 – 2026</span></div>
+        <div class="lieu">Lycée Paul Langevin, Suresnes (92) · Certification PIX obtenue</div>
+      </div>
+      <div class="ligne">
+        <div class="ligne-haut"><strong>Brevet des collèges — mention Bien</strong><span class="date">2019 – 2023</span></div>
+        <div class="lieu">Collège Jean Macé, Suresnes (92)</div>
+      </div>
+    </div>
+
+    <h2>Projets techniques</h2>
+    <div data-edit>
+      <div class="ligne">
+        <div class="ligne-haut"><strong>Serveur Debian virtualisé</strong><span class="date">BTS SIO</span></div>
+        <ul>
+          <li>Installation de Debian, partitionnement et configuration réseau</li>
+          <li>Compte administrateur (sudo), installation et activation de SSH</li>
+        </ul>
+      </div>
+      <div class="ligne">
+        <div class="ligne-haut"><strong>Création de sites web et de mon portfolio</strong><span class="date">Projet personnel</span></div>
+        <ul>
+          <li>HTML, CSS et JavaScript, adapté aux mobiles, versionné avec Git et publié sur GitHub Pages</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Expérience professionnelle</h2>
+    <div data-edit>
+      <div class="ligne">
+        <div class="ligne-haut"><strong>Employé polyvalent — E.Leclerc, Rueil-Malmaison</strong><span class="date">07/2026 – 08/2026</span></div>
+        <ul>
+          <li>Réception de la marchandise, gestion de l'inventaire et suivi des stocks</li>
+          <li>Entretien et rotation des rayons, étiquetage et mise en rayon des produits</li>
+        </ul>
+      </div>
+      <div class="ligne">
+        <div class="ligne-haut"><strong>Employé polyvalent — Carrefour</strong><span class="date">Étés 2024 et 2025</span></div>
+        <div class="lieu">Carrefour City, Boulogne (07–08/2025) · Carrefour Express, Paris 17e (07–08/2024)</div>
+        <ul>
+          <li>Réception des livraisons, mise en rayon et réassort, accueil et orientation des clients</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Certifications</h2>
+    <div class="certifs" data-edit>
+      <div><strong>PIX</strong> — obtenue (2026)</div>
+      <div><strong>LPI Linux Essentials</strong> — en cours</div>
+      <div><strong>CompTIA Network+</strong> — prévue</div>
+      <div><strong>Cisco CCNA</strong> — prévue</div>
+    </div>
+
+    <p class="pied" data-edit>Objectif professionnel : devenir administrateur systèmes et réseaux, avec une spécialisation progressive vers le cloud et/ou la cybersécurité.</p>
+  </main>
+</div>
+
+<script>
+/* =====================================================================
+   MODE ÉDITION DU CV
+   Le bouton « Modifier le CV » s'affiche quand tu ouvres le fichier sur
+   ton ordinateur, ou en ajoutant #edition à la fin de l'adresse en ligne
+   (puis F5). Les visiteurs ne le voient jamais.
+   ===================================================================== */
+(function () {
+  const CLE = 'cv-brouillon';
+  const cv = document.getElementById('cv');
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const empreinte = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return String(h); };
+  const base = empreinte(cv.innerHTML);
+  let restaure = false;
+  try {
+    const b = JSON.parse(localStorage.getItem(CLE) || 'null');
+    if (b && b.base === base && b.html !== cv.innerHTML) { cv.innerHTML = b.html; restaure = true; }
+  } catch (e) {}
+  if (!(location.protocol === 'file:' || /edition/.test(location.hash + location.search) || restaure)) return;
+
+  let edition = false, minuteur;
+  const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt) e.textContent = txt; return e; };
+  const propre = r => { $$('[contenteditable]', r).forEach(e => e.removeAttribute('contenteditable')); return r; };
+
+  const barre = el('div', 'barre-edition ui-edition');
+  const info = el('div', 'info', restaure ? 'Tes modifications non téléchargées ont été restaurées.' : 'Clique sur « Modifier le CV » puis sur un texte.');
+  const bModif = el('button', 'principal', 'Modifier le CV');
+  const bApercu = el('button', '', 'Aperçu');
+  const bPdf = el('button', '', 'Enregistrer en PDF');
+  const bTelecharger = el('button', 'principal', 'Télécharger le fichier');
+  const bAnnuler = el('button', '', 'Annuler les modifications');
+  document.body.appendChild(barre);
+  function afficher() {
+    const b = el('div', 'boutons');
+    b.append(...(edition ? [bAnnuler, bApercu, bPdf, bTelecharger] : [bPdf, bModif]));
+    barre.replaceChildren(info, b);
+  }
+  function sauver() {
+    try { localStorage.setItem(CLE, JSON.stringify({ base, html: propre(cv.cloneNode(true)).innerHTML })); info.textContent = 'Modifications gardées dans le navigateur — pense à télécharger le fichier.'; } catch (e) {}
+  }
+
+  bModif.onclick = () => { edition = true; document.body.classList.add('mode-edition'); $$('[data-edit]').forEach(e => e.setAttribute('contenteditable', 'true')); afficher(); };
+  bApercu.onclick = () => { edition = false; document.body.classList.remove('mode-edition'); propre(cv); afficher(); };
+  bPdf.onclick = () => { info.textContent = 'Dans la fenêtre d\'impression, choisis « Enregistrer au format PDF » et nomme le fichier cv.pdf.'; setTimeout(() => print(), 50); };
+  bAnnuler.onclick = () => { if (confirm('Annuler toutes les modifications non téléchargées ?')) { localStorage.removeItem(CLE); location.reload(); } };
+  bTelecharger.onclick = () => {
+    const doc = propre(document.documentElement.cloneNode(true));
+    $$('.ui-edition', doc).forEach(e => e.remove());
+    doc.querySelector('body').removeAttribute('class');
+    const nom = document.querySelector('header h1').innerText.trim();
+    doc.querySelector('title').textContent = 'CV — ' + nom;
+    const a = el('a'); a.download = 'cv.html';
+    a.href = URL.createObjectURL(new Blob(['<!DOCTYPE html>\n' + doc.outerHTML], { type: 'text/html' }));
+    document.body.appendChild(a); a.click(); a.remove();
+    localStorage.removeItem(CLE);
+    info.textContent = 'Fichier téléchargé : remplace l\'ancien cv.html sur GitHub.';
+  };
+  cv.addEventListener('input', () => { if (edition) { clearTimeout(minuteur); minuteur = setTimeout(sauver, 600); } });
+  cv.addEventListener('paste', e => { if (!edition) return; e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); });
+  afficher();
+})();
+</script>
+</body>
+</html>

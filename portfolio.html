@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emmanuel BOLOSI — Portfolio</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --nuit: #0d1726;
+    --encre: #16202e;
+    --texte: #424c5a;
+    --discret: #7a8491;
+    --ligne: #e3e6ea;
+    --clair: #f6f5f2;
+    --accent: #2f6db5;
+    --accent-clair: #8db8ec;
+    --lent: cubic-bezier(.2,.7,.2,1);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; color: var(--texte); background: #fff; line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); }
+  h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; }
+  img { display: block; max-width: 100%; }
+
+  /* ---------- Barre de progression & navigation ---------- */
+  .progression { position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: var(--accent-clair); transform-origin: 0 50%; transform: scaleX(0); z-index: 60; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 3rem; color: #fff; transition: background .4s, padding .4s, color .4s, box-shadow .4s; }
+  nav.solide { background: rgba(255,255,255,.94); backdrop-filter: blur(10px); color: var(--encre); padding: .9rem 3rem; box-shadow: 0 1px 0 var(--ligne); }
+  .nav-nom { font-family: Georgia, serif; font-size: 18px; text-decoration: none; color: inherit; }
+  nav ul { display: flex; gap: 2rem; list-style: none; }
+  nav ul a { color: inherit; text-decoration: none; font-size: 14px; letter-spacing: .03em; opacity: .85; position: relative; }
+  nav ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor; transform: scaleX(0); transition: transform .3s var(--lent); }
+  nav ul a:hover::after, nav ul a.actif::after { transform: scaleX(1); }
+  nav ul a.actif { opacity: 1; }
+  nav ul a.lien-cv { border: 1px solid currentColor; padding: 4px 12px; opacity: 1; }
+  nav ul a.lien-cv::after { display: none; }
+
+  /* ---------- Fonds photo avec parallaxe ---------- */
+  .fond { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
+  .fond img { position: absolute; left: 0; top: -15%; width: 100%; height: 130%; object-fit: cover; will-change: transform; }
+  .fond::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+
+  /* ---------- En-tête ---------- */
+  .hero { position: relative; min-height: 100vh; display: flex; align-items: center; color: #fff; overflow: hidden; background: var(--nuit); }
+  .hero .fond::after { background: linear-gradient(100deg, rgba(9,16,28,.92) 0%, rgba(9,16,28,.75) 45%, rgba(9,16,28,.35) 100%); }
+  .hero-contenu { position: relative; z-index: 1; max-width: 1180px; width: 100%; margin: 0 auto; padding: 8rem 3rem 6rem; }
+  .photo-zone { position: relative; display: inline-block; margin-bottom: 2rem; }
+  .photo { width: 92px; height: 92px; border-radius: 50%; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35); display: flex; align-items: center; justify-content: center; font-family: Georgia, serif; font-size: 30px; color: #fff; overflow: hidden; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .surtitre { font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--accent-clair); margin-bottom: 1.2rem; }
+  .hero h1 { font-size: clamp(48px, 8vw, 104px); line-height: 1; letter-spacing: -.02em; margin-bottom: 1.6rem; }
+  .hero .titre { font-size: clamp(18px, 2vw, 23px); color: #d5deea; max-width: 620px; margin-bottom: 2.6rem; }
+  .boutons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 14px 28px; font-size: 14px; letter-spacing: .05em; text-decoration: none; border: 1px solid currentColor; color: #fff; transition: background .3s, color .3s; }
+  .btn.plein { background: #fff; color: var(--nuit); border-color: #fff; }
+  .btn:hover { background: #fff; color: var(--nuit); }
+  .btn.plein:hover { background: transparent; color: #fff; }
+  .defiler { position: absolute; left: 50%; bottom: 2.2rem; z-index: 1; transform: translateX(-50%); width: 24px; height: 40px; border: 1px solid rgba(255,255,255,.6); border-radius: 14px; }
+  .defiler::after { content: ""; position: absolute; left: 50%; top: 8px; width: 3px; height: 8px; margin-left: -1.5px; background: #fff; border-radius: 2px; animation: molette 1.8s infinite; }
+  @keyframes molette { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
+  .entree { opacity: 0; transform: translateY(30px); animation: entree 1.1s var(--lent) forwards; }
+  .entree:nth-child(2) { animation-delay: .12s; } .entree:nth-child(3) { animation-delay: .24s; } .entree:nth-child(4) { animation-delay: .36s; } .entree:nth-child(5) { animation-delay: .48s; }
+  @keyframes entree { to { opacity: 1; transform: none; } }
+
+  /* ---------- Sections ---------- */
+  section { position: relative; }
+  .bloc { max-width: 1180px; margin: 0 auto; padding: 8rem 3rem; }
+  .entete { display: flex; align-items: baseline; gap: 1.2rem; margin-bottom: 3.5rem; }
+  .entete .num { font-size: 13px; letter-spacing: .15em; color: var(--accent); }
+  .entete h2 { font-size: clamp(34px, 4.5vw, 54px); color: var(--encre); line-height: 1.1; letter-spacing: -.01em; }
+  .fond-clair { background: var(--clair); }
+
+  /* Images avec effet de dévoilement */
+  .media { position: relative; overflow: hidden; background: #dde3ea; }
+  .media img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.18); transition: transform 1.6s var(--lent); }
+  .media::after { content: ""; position: absolute; inset: 0; background: #fff; transform-origin: 100% 50%; transition: transform 1.2s var(--lent); pointer-events: none; }
+  .fond-clair .media::after { background: var(--clair); }
+  .media.visible img { transform: scale(1); }
+  .media.visible::after { transform: scaleX(0); }
+
+  /* Apparition au défilement */
+  .revele { opacity: 0; transform: translateY(50px); transition: opacity 1s var(--lent), transform 1s var(--lent); transition-delay: var(--delai, 0s); }
+  .revele.visible { opacity: 1; transform: none; }
+
+  /* Qui suis-je */
+  .profil { display: grid; grid-template-columns: 1.1fr .9fr; gap: 5rem; align-items: start; }
+  .profil .texte p { font-size: 18px; color: #39424f; }
+  .profil .texte p + p { margin-top: 1.2rem; }
+  .profil .media { aspect-ratio: 4 / 5; }
+  .formations { margin-top: 3rem; }
+  .formation { position: relative; display: grid; grid-template-columns: 120px 1fr; gap: 1rem; padding: 1.3rem 0; border-top: 1px solid var(--ligne); }
+  .formation .date { font-size: 14px; color: var(--accent); }
+  .formation strong { display: block; color: var(--encre); font-size: 17px; }
+  .formation em { display: block; font-style: normal; color: var(--discret); font-size: 15px; }
+
+  /* Compétences */
+  .competence { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; padding: 3.5rem 0; }
+  .competence + .competence { border-top: 1px solid #e6e4df; }
+  .competence:nth-child(even) .media { order: 2; }
+  .competence .media { aspect-ratio: 3 / 2; }
+  .competence h3 { font-family: Georgia, serif; font-weight: normal; font-size: 30px; color: var(--encre); margin-bottom: 1.2rem; line-height: 1.2; }
+  .competence ul { list-style: none; }
+  .competence li { position: relative; padding: .5rem 0 .5rem 26px; border-bottom: 1px solid #e6e4df; }
+  .competence li::before { content: ""; position: absolute; left: 0; top: 1.2em; width: 14px; height: 1px; background: var(--accent); }
+  .outils { margin-top: 1.2rem; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+
+  /* Réalisations */
+  .realisations { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .realisation { position: relative; }
+  .realisation .media { aspect-ratio: 16 / 10; margin-bottom: 1.8rem; }
+  .realisation:hover .media.visible img { transform: scale(1.05); }
+  .realisation .contexte { font-size: 12px; letter-spacing: .15em; text-transform: uppercase; color: var(--accent); margin-bottom: .5rem; }
+  .realisation h3 { font-family: Georgia, serif; font-weight: normal; font-size: 28px; color: var(--encre); margin-bottom: .8rem; }
+  .realisation ul { margin: 1rem 0 0 1.1rem; }
+  .realisation li { margin-bottom: .3rem; }
+
+  /* Certifications */
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--discret); font-weight: 600; padding: 0 1rem 1rem 0; border-bottom: 1px solid var(--encre); }
+  td { padding: 1.4rem 1rem 1.4rem 0; border-bottom: 1px solid #dcdad5; vertical-align: top; }
+  tbody tr { transition: background .3s; }
+  tbody tr:hover { background: #efeee9; }
+  td strong { display: block; font-family: Georgia, serif; font-weight: normal; font-size: 21px; color: var(--encre); }
+  td .desc { display: block; font-size: 14px; color: var(--discret); margin-top: 2px; }
+  .statut { white-space: nowrap; font-size: 14px; }
+  .statut::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--discret); margin-right: 8px; vertical-align: 1px; }
+  .statut.en-cours::before { background: var(--accent-clair); border-color: var(--accent-clair); }
+  .statut.obtenue::before { background: var(--accent); border-color: var(--accent); }
+
+  /* Bandeau objectif */
+  .bandeau { position: relative; min-height: 80vh; display: flex; align-items: center; color: #fff; overflow: hidden; background: var(--nuit); }
+  .bandeau .fond::after { background: rgba(9,16,28,.62); }
+  .bandeau .bloc { position: relative; z-index: 1; width: 100%; }
+  .bandeau .petit { font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--accent-clair); margin-bottom: 1.4rem; }
+  .objectif { font-family: Georgia, serif; font-size: clamp(28px, 3.6vw, 46px); line-height: 1.25; max-width: 900px; }
+
+  /* Contact */
+  .contact { position: relative; color: #fff; background: var(--nuit); overflow: hidden; }
+  .contact .fond::after { background: linear-gradient(180deg, rgba(9,16,28,.93), rgba(9,16,28,.82)); }
+  .contact .bloc { position: relative; z-index: 1; }
+  .contact .entete h2 { color: #fff; }
+  .contact .entete .num { color: var(--accent-clair); }
+  .contact .recherche { font-size: 22px; color: #d5deea; max-width: 700px; margin-bottom: 3.5rem; }
+  .coord { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; border-top: 1px solid rgba(255,255,255,.18); padding-top: 2.5rem; }
+  .coord span { display: block; font-size: 12px; letter-spacing: .15em; text-transform: uppercase; color: var(--accent-clair); margin-bottom: .4rem; }
+  .coord a, .coord .valeur { color: #fff; text-decoration: none; font-size: 18px; word-break: break-word; }
+  .coord a:hover { text-decoration: underline; }
+  #cv .btn { margin-top: 3rem; }
+  footer { background: #09111d; color: #6f7c8e; font-size: 13px; padding: 1.6rem 3rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+
+  @media (max-width: 900px) {
+    nav, nav.solide { padding-left: 1.4rem; padding-right: 1.4rem; }
+    nav ul { display: none; }
+    .hero-contenu, .bloc { padding-left: 1.4rem; padding-right: 1.4rem; }
+    .bloc { padding-top: 5rem; padding-bottom: 5rem; }
+    .profil, .competence, .realisations { grid-template-columns: 1fr; gap: 2rem; }
+    .competence:nth-child(even) .media { order: 0; }
+    .profil .media { aspect-ratio: 3 / 2; }
+    .formation { grid-template-columns: 1fr; gap: .2rem; }
+    thead { display: none; }
+    tr, td { display: block; }
+    tr { border-bottom: 1px solid #dcdad5; padding: 1rem 0; }
+    td { border: none; padding: .15rem 0; }
+    footer { padding: 1.4rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .revele, .entree { opacity: 1; transform: none; }
+    .media img { transform: none; } .media::after { display: none; }
+  }
+
+  /* ===== MODE ÉDITION (invisible pour les visiteurs) ===== */
+  .barre-edition { position: fixed; right: 20px; bottom: 20px; z-index: 100; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; max-width: calc(100% - 40px); font-family: "Helvetica Neue", Arial, sans-serif; }
+  .barre-edition .boutons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+  .barre-edition button, .bouton-ajout, .bouton-image { font: 600 13px "Helvetica Neue", Arial, sans-serif; padding: 9px 16px; border-radius: 4px; border: 1px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .barre-edition button.principal { background: var(--accent); color: #fff; }
+  .barre-edition .info { text-align: right; font-size: 12px; color: var(--discret); background: rgba(255,255,255,.95); padding: 4px 8px; border-radius: 4px; }
+  .mode-edition [contenteditable="true"] { outline: 1px dashed #9db0c8; outline-offset: 3px; cursor: text; }
+  .mode-edition [contenteditable="true"]:focus { outline: 2px solid #4a78b5; }
+  .mode-edition .revele, .mode-edition .entree { opacity: 1; transform: none; animation: none; }
+  .mode-edition .media img { transform: none; } .mode-edition .media::after { display: none; }
+  .bouton-suppr { position: absolute; top: .8rem; right: -38px; width: 26px; height: 26px; border-radius: 50%; border: 1px solid #c9a0a0; background: #fff; color: #a33; font-size: 16px; line-height: 1; cursor: pointer; z-index: 3; }
+  .competence > .bouton-suppr { top: 3.5rem; }
+  .realisation > .bouton-suppr { right: 8px; top: 8px; }
+  td.ui-edition { width: 34px; }
+  td .bouton-suppr { position: static; }
+  .bouton-ajout { display: block; margin-top: 1.5rem; border-style: dashed; }
+  .bouton-image { position: absolute; left: 12px; bottom: 12px; z-index: 3; padding: 7px 12px; font-size: 12px; }
+  .fond .bouton-image { left: auto; right: 20px; top: 90px; bottom: auto; }
+  .photo-zone .bouton-image { left: 110px; bottom: 30px; white-space: nowrap; }
+  @media (max-width: 900px) { .bouton-suppr { right: 0; } }
+  @media print { .ui-edition, nav, .progression, .defiler { display: none !important; } .revele, .entree { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+
+<div class="progression" id="progression"></div>
+<nav id="nav">
+  <a class="nav-nom" href="#haut">Portfolio</a>
+  <ul>
+    <li><a href="#profil">Profil</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#realisations">Réalisations</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="cv.pdf" target="_blank" rel="noopener" class="lien-cv">Mon CV</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+
+  <!-- EN-TÊTE -->
+  <header class="hero" id="haut">
+    <div class="fond"><img data-image data-parallax src="images/hero-serveurs.jpg" alt="Baies de serveurs dans un centre de données"></div>
+    <div class="hero-contenu">
+      <div class="photo-zone entree"><div class="photo" id="photo">EB</div></div>
+      <div class="surtitre entree" data-edit>Portfolio — BTS SIO</div>
+      <h1 class="entree" id="nom" data-edit>Emmanuel BOLOSI</h1>
+      <p class="titre entree" data-edit>Étudiant en BTS SIO, option SISR visée. Systèmes, réseaux et infrastructure informatique.</p>
+      <div class="boutons entree">
+        <a class="btn plein" href="#profil">Découvrir mon parcours</a>
+        <a class="btn" href="cv.pdf" target="_blank" rel="noopener">Voir mon CV</a>
+        <a class="btn" href="#contact">Me contacter</a>
+      </div>
+    </div>
+    <a class="defiler" href="#profil" aria-label="Défiler vers le bas"></a>
+  </header>
+
+  <!-- 01 PROFIL -->
+  <section id="profil">
+    <div class="bloc">
+      <div class="entete revele"><span class="num">01</span><h2 data-edit>Qui suis-je&nbsp;?</h2></div>
+      <div class="profil">
+        <div>
+          <div class="texte revele" data-edit>
+            <p>Je suis étudiant en première année de <strong>BTS Services Informatiques aux Organisations (SIO)</strong> au lycée Paul Lapie de Courbevoie. Je souhaite poursuivre en deuxième année dans l'option <strong>SISR</strong> — Solutions d'Infrastructure, Systèmes et Réseaux — afin d'apprendre à installer, administrer et maintenir l'infrastructure informatique d'une organisation&nbsp;: serveurs, postes de travail, réseaux et services.</p>
+            <p>Titulaire d'un baccalauréat STMG obtenu avec mention assez bien, je me suis orienté vers l'informatique par goût pour la technique. Depuis le début de ma formation, j'ai mis en place des machines virtuelles sous Debian, travaillé sur l'adressage IP et la gestion d'un parc informatique, et réalisé un site web. J'utilise également les outils d'intelligence artificielle de manière raisonnée pour gagner en efficacité dans mon travail.</p>
+          </div>
+          <div class="formations" data-liste="une formation">
+            <div class="formation revele">
+              <div class="date" data-edit>Depuis 09/2026</div>
+              <div>
+                <strong data-edit>BTS SIO — 1re année (option SISR visée)</strong>
+                <em data-edit>Lycée Paul Lapie, Courbevoie</em>
+              </div>
+            </div>
+            <div class="formation revele">
+              <div class="date" data-edit>2023 – 2026</div>
+              <div>
+                <strong data-edit>Baccalauréat STMG — mention assez bien</strong>
+                <em data-edit>Lycée Paul Langevin, Suresnes · Certification PIX</em>
+              </div>
+            </div>
+            <div class="formation revele">
+              <div class="date" data-edit>2019 – 2023</div>
+              <div>
+                <strong data-edit>Brevet des collèges — mention bien</strong>
+                <em data-edit>Collège Jean Macé, Suresnes</em>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="media"><img data-image src="images/profil-equipe.jpg" alt="Deux personnes travaillant ensemble devant un ordinateur"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 COMPÉTENCES -->
+  <section id="competences" class="fond-clair">
+    <div class="bloc">
+      <div class="entete revele"><span class="num">02</span><h2 data-edit>Compétences</h2></div>
+      <div data-liste="une compétence">
+
+        <div class="competence">
+          <div class="media"><img data-image src="images/systemes-disque.jpg" alt="Disque dur ouvert"></div>
+          <div class="revele">
+            <h3 data-edit>Systèmes &amp; virtualisation</h3>
+            <ul data-edit>
+              <li>Création et configuration de machines virtuelles</li>
+              <li>Installation de Debian et partitionnement du disque</li>
+              <li>Gestion des utilisateurs, groupes et droits (sudo, chmod, chown)</li>
+              <li>Installation et mise à jour des paquets (APT)</li>
+              <li>Administration à distance en SSH</li>
+            </ul>
+            <div class="outils" data-edit>Debian · VirtualBox · Bash · OpenSSH</div>
+          </div>
+        </div>
+
+        <div class="competence">
+          <div class="media"><img data-image src="images/reseau-brassage.jpg" alt="Câbles réseau branchés sur un panneau de brassage"></div>
+          <div class="revele">
+            <h3 data-edit>Réseaux — adressage IPv4</h3>
+            <ul data-edit>
+              <li>Structure d'une adresse IPv4, masque et notation CIDR</li>
+              <li>Calcul de l'adresse réseau, de broadcast et de la plage d'hôtes</li>
+              <li>Découpage en sous-réseaux</li>
+              <li>Configuration IP statique et dynamique (DHCP), passerelle, DNS</li>
+              <li>Tests et diagnostic de connectivité</li>
+            </ul>
+            <div class="outils" data-edit>ip · ping · traceroute · nslookup</div>
+          </div>
+        </div>
+
+        <div class="competence">
+          <div class="media"><img data-image src="images/parc-bureaux.jpg" alt="Grand open space équipé de nombreux postes informatiques"></div>
+          <div class="revele">
+            <h3 data-edit>Gestion de parc informatique</h3>
+            <ul data-edit>
+              <li>Inventaire du matériel et des logiciels</li>
+              <li>Préparation, installation et mise à jour des postes de travail</li>
+              <li>Suivi des incidents et des demandes utilisateurs</li>
+              <li>Support et assistance de premier niveau</li>
+              <li>Utilisation de GLPI : inventaire du parc, gestion des tickets et suivi des interventions</li>
+            </ul>
+            <div class="outils" data-edit>GLPI</div>
+          </div>
+        </div>
+
+        <div class="competence">
+          <div class="media"><img data-image src="images/web-portable.jpg" alt="Ordinateur portable affichant du code"></div>
+          <div class="revele">
+            <h3 data-edit>Développement web</h3>
+            <ul data-edit>
+              <li>Structure de pages en HTML</li>
+              <li>Mise en page avec CSS, adaptée aux mobiles</li>
+              <li>Interactions simples en JavaScript</li>
+              <li>Versionnage du code avec Git</li>
+            </ul>
+            <div class="outils" data-edit>HTML · JavaScript · Python · Git</div>
+          </div>
+        </div>
+
+        <div class="competence">
+          <div class="media"><img data-image src="images/ia-circuit.jpg" alt="Gros plan sur une carte électronique"></div>
+          <div class="revele">
+            <h3 data-edit>Utilisation de l'IA</h3>
+            <ul data-edit>
+              <li>Recherche d'informations et aide au diagnostic de pannes</li>
+              <li>Rédaction de documentation technique et de procédures</li>
+              <li>Aide à l'écriture de scripts et de code</li>
+              <li>Vérification et esprit critique sur les réponses obtenues</li>
+              <li>Outils utilisés : Claude Code et ChatGPT</li>
+            </ul>
+            <div class="outils" data-edit>IA générative · Documentation · Dépannage</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 RÉALISATIONS -->
+  <section id="realisations">
+    <div class="bloc">
+      <div class="entete revele"><span class="num">03</span><h2 data-edit>Réalisations</h2></div>
+      <div class="realisations" data-liste="une réalisation">
+
+        <div class="realisation">
+          <div class="media"><img data-image src="images/projet-debian.jpg" alt="Lignes de code sur un écran"></div>
+          <div class="revele">
+            <div class="contexte" data-edit>Projet de formation — systèmes</div>
+            <h3 data-edit>Serveur Debian virtualisé</h3>
+            <p data-edit>Mise en place d'une machine virtuelle sous Debian, de l'installation jusqu'à l'administration à distance.</p>
+            <ul data-edit>
+              <li>Installation du système et partitionnement</li>
+              <li>Configuration réseau de la machine</li>
+              <li>Création d'un compte administrateur avec droits sudo</li>
+              <li>Installation et activation du service SSH</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="realisation">
+          <div class="media"><img data-image src="images/projet-site.jpg" alt="Ordinateur portable sur un bureau lumineux"></div>
+          <div class="revele" style="--delai:.15s">
+            <div class="contexte" data-edit>Projet personnel — développement web</div>
+            <h3 data-edit>Création d'un site web</h3>
+            <p data-edit>Conception et mise en ligne d'une page web complète, de la maquette jusqu'à la publication.</p>
+            <ul data-edit>
+              <li>Structure HTML et mise en forme en CSS</li>
+              <li>Affichage adapté aux ordinateurs et aux mobiles</li>
+              <li>Éléments dynamiques en JavaScript</li>
+              <li>Suivi des versions avec Git</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 CERTIFICATIONS -->
+  <section id="certifications" class="fond-clair">
+    <div class="bloc">
+      <div class="entete revele"><span class="num">04</span><h2 data-edit>Certifications visées</h2></div>
+      <table class="revele">
+        <thead><tr><th>Certification</th><th>Organisme</th><th>Échéance</th><th>Statut</th></tr></thead>
+        <tbody data-liste="une certification">
+          <tr>
+            <td><strong data-edit>Certification PIX</strong><span class="desc" data-edit>Compétences numériques</span></td>
+            <td data-edit>Pix</td>
+            <td data-edit>2026</td>
+            <td><span class="statut obtenue" data-edit>Obtenue</span></td>
+          </tr>
+          <tr>
+            <td><strong data-edit>Titre professionnel TSSR</strong><span class="desc" data-edit>Technicien supérieur systèmes et réseaux</span></td>
+            <td data-edit>Ministère du Travail</td>
+            <td data-edit>2027</td>
+            <td><span class="statut" data-edit>Prévue</span></td>
+          </tr>
+          <tr>
+            <td><strong data-edit>LPI Linux Essentials</strong><span class="desc" data-edit>Bases de l'administration Linux</span></td>
+            <td data-edit>Linux Professional Institute</td>
+            <td data-edit>2027</td>
+            <td><span class="statut en-cours" data-edit>En cours</span></td>
+          </tr>
+          <tr>
+            <td><strong data-edit>CompTIA Network+</strong><span class="desc" data-edit>Fondamentaux des réseaux et dépannage</span></td>
+            <td data-edit>CompTIA</td>
+            <td data-edit>2027</td>
+            <td><span class="statut" data-edit>Prévue</span></td>
+          </tr>
+          <tr>
+            <td><strong data-edit>Cisco CCNA</strong><span class="desc" data-edit>Routage, commutation, VLAN, sécurité réseau</span></td>
+            <td data-edit>Cisco</td>
+            <td data-edit>2028</td>
+            <td><span class="statut" data-edit>Prévue</span></td>
+          </tr>
+          <tr>
+            <td><strong data-edit>AWS Certified Cloud Practitioner</strong><span class="desc" data-edit>Notions fondamentales du cloud</span></td>
+            <td data-edit>Amazon Web Services</td>
+            <td data-edit>2028</td>
+            <td><span class="statut" data-edit>Prévue</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- BANDEAU OBJECTIF -->
+  <section class="bandeau">
+    <div class="fond"><img data-image data-parallax src="images/objectif-datacenter.jpg" alt="Personne avec un ordinateur portable dans un centre de données"></div>
+    <div class="bloc">
+      <div class="petit revele" data-edit>Objectif professionnel</div>
+      <p class="objectif revele" style="--delai:.15s" data-edit>Devenir administrateur systèmes et réseaux, avec une spécialisation progressive vers le cloud et/ou la cybersécurité.</p>
+    </div>
+  </section>
+
+  <!-- 05 CONTACT -->
+  <section class="contact" id="contact">
+    <div class="fond"><img data-image data-parallax src="images/contact-bureau.jpg" alt="Ordinateur portable sur un bureau"></div>
+    <div class="bloc">
+      <div class="entete revele"><span class="num">05</span><h2 data-edit>Me contacter</h2></div>
+      <p class="recherche revele" data-edit>Je recherche un stage ou une alternance en administration systèmes et réseaux.</p>
+      <ul class="coord revele" id="coord">
+        <li data-type="email"><span>E-mail</span><a href="mailto:efbolosi@gmail.com" data-edit>efbolosi@gmail.com</a></li>
+        <li data-type="tel"><span>Téléphone</span><a href="tel:0635034972" data-edit>06 35 03 49 72</a></li>
+        <li><span>Localisation</span><div class="valeur" data-edit>Hauts-de-Seine, Suresnes (92)</div></li>
+      </ul>
+      <div id="cv"><a class="btn" href="cv.pdf" target="_blank" rel="noopener">Télécharger mon CV (PDF)</a></div>
+    </div>
+  </section>
+
+  <footer>
+    <span data-edit>© 2026 Emmanuel Bolosi</span>
+    <span>Photos : Unsplash</span>
+  </footer>
+</div>
+
+<script>
+/* =====================================================================
+   MODE ÉDITION
+   ---------------------------------------------------------------------
+   Le bouton « Modifier la page » s'affiche seulement :
+     - quand tu ouvres le fichier sur ton ordinateur (double-clic), ou
+     - quand tu ajoutes #edition à la fin de l'adresse du site en ligne.
+   Les visiteurs ne le voient jamais.
+   ===================================================================== */
+(function () {
+  const CLE_BROUILLON = 'portfolio-brouillon';
+  const page = document.querySelector('.page');
+  const $$ = (sel, racine = document) => Array.from(racine.querySelectorAll(sel));
+
+  // --- Brouillon automatique (pour ne rien perdre si tu fermes l'onglet) ---
+  const empreinte = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return String(h); };
+  const versionFichier = empreinte(page.innerHTML);
+  let brouillonRestaure = false;
+  try {
+    const b = JSON.parse(localStorage.getItem(CLE_BROUILLON) || 'null');
+    if (b && b.base === versionFichier && b.html !== page.innerHTML) { page.innerHTML = b.html; brouillonRestaure = true; }
+  } catch (e) {}
+
+  const accesEdition = location.protocol === 'file:' || /edition/.test(location.hash + location.search) || brouillonRestaure;
+  if (!accesEdition) return;
+
+  let enEdition = false;
+
+  function element(tag, classe, texte, attrs = {}) {
+    const el = document.createElement(tag);
+    if (classe) el.className = classe;
+    if (texte) el.textContent = texte;
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+    return el;
+  }
+
+  // Version « propre » de la page, sans boutons, zones éditables ni états d'animation
+  function pagePropre(racine) {
+    $$('.ui-edition', racine).forEach(el => el.remove());
+    $$('[contenteditable]', racine).forEach(el => el.removeAttribute('contenteditable'));
+    $$('.visible', racine).forEach(el => el.classList.remove('visible'));
+    $$('[data-parallax]', racine).forEach(el => el.style.removeProperty('transform'));
+    $$('[style=""]', racine).forEach(el => el.removeAttribute('style'));
+    $$('[class=""]', racine).forEach(el => el.removeAttribute('class'));
+    $$('li[data-type="email"] a', racine).forEach(a => a.href = 'mailto:' + a.textContent.trim());
+    $$('li[data-type="tel"] a', racine).forEach(a => a.href = 'tel:' + a.textContent.replace(/[^\d+]/g, ''));
+    $$('.statut', racine).forEach(s => {
+      const t = s.textContent.toLowerCase();
+      s.className = 'statut' + (t.includes('obtenu') ? ' obtenue' : t.includes('cours') ? ' en-cours' : '');
+    });
+    $$('ul li', racine).forEach(li => { if (!li.textContent.trim() && !li.querySelector('img')) li.remove(); });
+    return racine;
+  }
+
+  function sauverBrouillon() {
+    const copie = pagePropre(page.cloneNode(true));
+    try {
+      localStorage.setItem(CLE_BROUILLON, JSON.stringify({ base: versionFichier, html: copie.innerHTML }));
+      info('Modifications enregistrées dans le navigateur — pense à télécharger le fichier.');
+    } catch (e) {
+      info('Attention : brouillon trop lourd pour être gardé, télécharge le fichier avant de fermer.');
+    }
+  }
+  let minuteur;
+  const sauverPlusTard = () => { clearTimeout(minuteur); minuteur = setTimeout(sauverBrouillon, 600); };
+
+  // --- Barre d'outils ---
+  const barre = element('div', 'barre-edition ui-edition');
+  const zoneInfo = element('div', 'info', brouillonRestaure ? 'Tes modifications non téléchargées ont été restaurées.' : '');
+  const bModifier = element('button', 'principal', 'Modifier la page');
+  const bLiens = element('button', '', 'Liens (LinkedIn, CV)');
+  const bTelecharger = element('button', 'principal', 'Télécharger le fichier');
+  const bAnnuler = element('button', '', 'Annuler les modifications');
+  const bTerminer = element('button', '', 'Aperçu');
+  document.body.appendChild(barre);
+  function info(t) { zoneInfo.textContent = t; zoneInfo.style.display = t ? '' : 'none'; }
+  function afficherBarre() {
+    const boutons = element('div', 'boutons');
+    boutons.append(...(enEdition ? [bLiens, bAnnuler, bTerminer, bTelecharger] : [bModifier]));
+    barre.replaceChildren(zoneInfo, boutons);
+    info(zoneInfo.textContent);
+  }
+
+  function decorerImages(racine) {
+    $$('img[data-image]', racine).forEach(img => {
+      const b = element('button', 'bouton-image ui-edition', 'Changer l\'image', { contenteditable: 'false' });
+      b.onclick = () => choisirImage(img);
+      img.parentElement.appendChild(b);
+    });
+  }
+
+  function activer() {
+    enEdition = true;
+    document.body.classList.add('mode-edition');
+    $$('[data-edit]').forEach(el => el.setAttribute('contenteditable', 'true'));
+
+    const bPhoto = element('button', 'bouton-image ui-edition', 'Changer la photo');
+    bPhoto.onclick = () => choisirImage(null);
+    document.getElementById('photo').after(bPhoto);
+    decorerImages(page);
+
+    $$('[data-liste]').forEach(liste => {
+      Array.from(liste.children).forEach(ajouterBoutonSuppr);
+      const ajout = element('button', 'bouton-ajout ui-edition', '+ Ajouter ' + liste.dataset.liste);
+      ajout.onclick = () => {
+        const modele = liste.lastElementChild;
+        if (!modele) return;
+        const copie = pagePropre(modele.cloneNode(true));
+        $$('[data-edit]', copie).forEach(el => {
+          el.setAttribute('contenteditable', 'true');
+          if (el.tagName === 'UL') el.innerHTML = '<li>Nouvel élément</li>';
+          else if (el.textContent.trim()) el.textContent = 'À compléter';
+        });
+        $$('.revele, .media', copie).concat([copie]).forEach(el => el.classList.add('visible'));
+        liste.appendChild(copie);
+        ajouterBoutonSuppr(copie);
+        decorerImages(copie);
+        sauverPlusTard();
+      };
+      (liste.tagName === 'TBODY' ? liste.closest('table') : liste).after(ajout);
+    });
+    afficherBarre();
+  }
+
+  function desactiver() {
+    enEdition = false;
+    document.body.classList.remove('mode-edition');
+    $$('.ui-edition', page).forEach(el => el.remove());
+    $$('[contenteditable]', page).forEach(el => el.removeAttribute('contenteditable'));
+    afficherBarre();
+  }
+
+  function ajouterBoutonSuppr(item) {
+    const b = element('button', 'bouton-suppr', '×', { title: 'Supprimer', contenteditable: 'false' });
+    b.onclick = () => { if (confirm('Supprimer cet élément ?')) { item.remove(); sauverPlusTard(); } };
+    if (item.tagName === 'TR') { const td = element('td', 'ui-edition'); td.appendChild(b); item.appendChild(td); }
+    else { b.classList.add('ui-edition'); item.appendChild(b); }
+  }
+
+  // --- Images : redimensionnées puis intégrées directement dans le fichier ---
+  // cible = null → photo de profil (carrée)
+  function choisirImage(cible) {
+    const input = element('input', '', '', { type: 'file', accept: 'image/*' });
+    input.onchange = () => {
+      const fichier = input.files[0]; if (!fichier) return;
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas'), ctx = c.getContext('2d');
+        if (!cible) {
+          const cote = Math.min(img.width, img.height);
+          c.width = c.height = 320;
+          ctx.drawImage(img, (img.width - cote) / 2, (img.height - cote) / 2, cote, cote, 0, 0, 320, 320);
+          document.getElementById('photo').innerHTML = `<img src="${c.toDataURL('image/jpeg', 0.85)}" alt="Photo de profil">`;
+        } else {
+          const echelle = Math.min(1, 1600 / img.width);
+          c.width = Math.round(img.width * echelle); c.height = Math.round(img.height * echelle);
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          cible.src = c.toDataURL('image/jpeg', 0.8);
+        }
+        URL.revokeObjectURL(img.src);
+        sauverPlusTard();
+      };
+      img.src = URL.createObjectURL(fichier);
+    };
+    input.click();
+  }
+
+  // --- Liens LinkedIn et CV ---
+  bLiens.onclick = () => {
+    const coord = document.getElementById('coord');
+    let li = coord.querySelector('li[data-type="linkedin"]');
+    const actuel = li ? li.querySelector('a').getAttribute('href') : '';
+    const url = prompt('Adresse de ton profil LinkedIn (laisse vide pour ne pas l\'afficher) :', actuel);
+    if (url !== null) {
+      if (!url.trim()) { if (li) li.remove(); }
+      else {
+        if (!li) { li = element('li', '', '', { 'data-type': 'linkedin' }); coord.appendChild(li); }
+        li.innerHTML = '<span>LinkedIn</span><a target="_blank" rel="noopener">Voir le profil</a>';
+        li.querySelector('a').href = url.trim();
+      }
+    }
+    const zoneCv = document.getElementById('cv');
+    const cvActuel = zoneCv.querySelector('a') ? zoneCv.querySelector('a').getAttribute('href') : '';
+    const cv = prompt('Nom du fichier de ton CV, placé dans le même dossier que la page (ex : cv.pdf). Laisse vide pour ne pas afficher le bouton :', cvActuel);
+    if (cv !== null) {
+      zoneCv.innerHTML = cv.trim() ? '<a class="btn" target="_blank" rel="noopener">Télécharger mon CV</a>' : '';
+      if (cv.trim()) zoneCv.querySelector('a').href = cv.trim();
+    }
+    sauverPlusTard();
+  };
+
+  // --- Télécharger le fichier modifié ---
+  bTelecharger.onclick = () => {
+    const doc = document.documentElement.cloneNode(true);
+    pagePropre(doc);
+    $$('#nav, #progression', doc).forEach(el => { el.classList.remove('solide'); el.removeAttribute('style'); });
+    $$('#nav a.actif', doc).forEach(a => a.classList.remove('actif'));
+    const corps = doc.querySelector('body');
+    corps.classList.remove('mode-edition');
+    if (!corps.className) corps.removeAttribute('class');
+    const nom = document.getElementById('nom').innerText.replace(/\s+/g, ' ').trim();
+    doc.querySelector('title').textContent = (nom ? nom + ' — ' : '') + 'Portfolio';
+    const html = '<!DOCTYPE html>\n' + doc.outerHTML;
+    const a = element('a', '', '', { download: 'portfolio.html', href: URL.createObjectURL(new Blob([html], { type: 'text/html' })) });
+    document.body.appendChild(a); a.click(); a.remove();
+    localStorage.removeItem(CLE_BROUILLON);
+    info('Fichier téléchargé : remplace l\'ancien portfolio.html par celui-ci.');
+  };
+
+  bAnnuler.onclick = () => {
+    if (confirm('Annuler toutes les modifications non téléchargées ?')) { localStorage.removeItem(CLE_BROUILLON); location.reload(); }
+  };
+  bModifier.onclick = activer;
+  bTerminer.onclick = desactiver;
+
+  page.addEventListener('paste', e => {
+    if (!enEdition) return;
+    e.preventDefault();
+    document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain'));
+  });
+  page.addEventListener('input', () => { if (enEdition) sauverPlusTard(); });
+
+  afficherBarre();
+})();
+</script>
+
+<script>
+/* =====================================================================
+   ANIMATIONS AU DÉFILEMENT — pas besoin de modifier ce code
+   ===================================================================== */
+(function () {
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nav = document.getElementById('nav');
+  const barre = document.getElementById('progression');
+  const liens = Array.from(document.querySelectorAll('nav ul a[href^="#"]'));
+
+  // Apparition des éléments quand ils entrent à l'écran
+  const observateur = new IntersectionObserver(entrees => {
+    entrees.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observateur.unobserve(e.target); } });
+  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.revele, .media').forEach(el => observateur.observe(el));
+
+  // Lien actif dans le menu
+  const sections = liens.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const observateurMenu = new IntersectionObserver(entrees => {
+    entrees.forEach(e => {
+      if (e.isIntersecting) liens.forEach(a => a.classList.toggle('actif', a.getAttribute('href') === '#' + e.target.id));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => observateurMenu.observe(s));
+
+  // Parallaxe des grandes photos, menu et barre de progression
+  const fonds = Array.from(document.querySelectorAll('[data-parallax]'));
+  let attente = false;
+  function majDefilement() {
+    attente = false;
+    const y = scrollY, h = innerHeight;
+    nav.classList.toggle('solide', y > h * 0.75);
+    const total = document.documentElement.scrollHeight - h;
+    barre.style.transform = 'scaleX(' + (total > 0 ? y / total : 0) + ')';
+    if (reduit) return;
+    fonds.forEach(img => {
+      const r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > h) return;
+      const progres = (r.top + r.height / 2 - h / 2) / (h + r.height);
+      img.style.transform = 'translate3d(0,' + (-progres * 22).toFixed(2) + '%,0)';
+    });
+  }
+  addEventListener('scroll', () => { if (!attente) { attente = true; requestAnimationFrame(majDefilement); } }, { passive: true });
+  addEventListener('resize', majDefilement);
+  majDefilement();
+})();
+</script>
+
+</body>
+</html>
