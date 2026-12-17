@@ -115,12 +115,18 @@
   .realisation ul { margin: 1rem 0 0 1.1rem; }
   .realisation li { margin-bottom: .3rem; }
 
+  /* Sites pour entreprises */
+  .intro-sites { font-size: 18px; color: #39424f; max-width: 760px; margin: -1.5rem 0 3rem; }
+  a.media { display: block; box-shadow: 0 10px 30px rgba(13,23,38,.12); }
+  .lien-site { display: inline-block; margin-top: 1.2rem; font-size: 14px; letter-spacing: .05em; text-decoration: none; color: var(--accent); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+  .lien-site:hover { color: var(--encre); }
+
   /* Certifications */
   table { width: 100%; border-collapse: collapse; }
   th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--discret); font-weight: 600; padding: 0 1rem 1rem 0; border-bottom: 1px solid var(--encre); }
   td { padding: 1.4rem 1rem 1.4rem 0; border-bottom: 1px solid #dcdad5; vertical-align: top; }
   tbody tr { transition: background .3s; }
-  tbody tr:hover { background: #efeee9; }
+  tbody tr:hover { background: #f6f5f2; }
   td strong { display: block; font-family: Georgia, serif; font-weight: normal; font-size: 21px; color: var(--encre); }
   td .desc { display: block; font-size: 14px; color: var(--discret); margin-top: 2px; }
   .statut { white-space: nowrap; font-size: 14px; }
@@ -202,6 +208,7 @@
     <li><a href="#profil">Profil</a></li>
     <li><a href="#competences">Compétences</a></li>
     <li><a href="#realisations">Réalisations</a></li>
+    <li><a href="#sites">Sites web</a></li>
     <li><a href="#certifications">Certifications</a></li>
     <li><a href="#contact">Contact</a></li>
     <li><a href="cv.pdf" target="_blank" rel="noopener" class="lien-cv">Mon CV</a></li>
@@ -391,10 +398,51 @@
     </div>
   </section>
 
-  <!-- 04 CERTIFICATIONS -->
-  <section id="certifications" class="fond-clair">
+  <!-- 04 SITES POUR ENTREPRISES -->
+  <section id="sites" class="fond-clair">
     <div class="bloc">
-      <div class="entete revele"><span class="num">04</span><h2 data-edit>Certifications visées</h2></div>
+      <div class="entete revele"><span class="num">04</span><h2 data-edit>Sites pour entreprises</h2></div>
+      <p class="intro-sites revele" data-edit>Je conçois des sites vitrines sur mesure pour des artisans et commerces des Hauts-de-Seine. Je réalise un site de démonstration à l'image de l'entreprise, puis je le présente au gérant pour lui proposer.</p>
+      <div class="realisations" data-liste="un site">
+
+        <div class="realisation">
+          <a class="media" href="https://amg92store.netlify.app/" target="_blank" rel="noopener"><img data-image src="images/site-amg.jpg" alt="Page d'accueil du site AMG Volet Roulant"></a>
+          <div class="revele">
+            <div class="contexte" data-edit>Volets roulants · Boulogne-Billancourt</div>
+            <h3 data-edit>AMG Volet Roulant</h3>
+            <p data-edit>Site de démonstration pour une entreprise familiale de dépannage, motorisation et pose de volets roulants.</p>
+            <ul data-edit>
+              <li>Présentation des services et parcours « Mon volet est en panne »</li>
+              <li>Chantiers réalisés, avis clients et appel en un clic</li>
+              <li>Adapté aux mobiles</li>
+            </ul>
+            <a class="lien-site" href="https://amg92store.netlify.app/" target="_blank" rel="noopener">Voir le site →</a>
+          </div>
+        </div>
+
+        <div class="realisation">
+          <a class="media" href="https://ax3-elec.netlify.app/" target="_blank" rel="noopener"><img data-image src="images/site-ax3.jpg" alt="Page d'accueil du site AX3 Elec"></a>
+          <div class="revele" style="--delai:.15s">
+            <div class="contexte" data-edit>Électricien · La Garenne-Colombes</div>
+            <h3 data-edit>AX3 Elec</h3>
+            <p data-edit>Site de démonstration pour un électricien indépendant : dépannage, mise en conformité et rénovation.</p>
+            <ul data-edit>
+              <li>Services détaillés et outil de diagnostic de l'installation</li>
+              <li>Réalisations, avis clients, demande de devis</li>
+              <li>Adapté aux mobiles</li>
+            </ul>
+            <a class="lien-site" href="https://ax3-elec.netlify.app/" target="_blank" rel="noopener">Voir le site →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="bloc">
+      <div class="entete revele"><span class="num">05</span><h2 data-edit>Certifications visées</h2></div>
       <table class="revele">
         <thead><tr><th>Certification</th><th>Organisme</th><th>Échéance</th><th>Statut</th></tr></thead>
         <tbody data-liste="une certification">
@@ -452,7 +500,7 @@
   <section class="contact" id="contact">
     <div class="fond"><img data-image data-parallax src="images/contact-bureau.jpg" alt="Ordinateur portable sur un bureau"></div>
     <div class="bloc">
-      <div class="entete revele"><span class="num">05</span><h2 data-edit>Me contacter</h2></div>
+      <div class="entete revele"><span class="num">06</span><h2 data-edit>Me contacter</h2></div>
       <p class="recherche revele" data-edit>Je recherche un stage de technicien support informatique du 24&nbsp;mai au 2&nbsp;juillet&nbsp;2027, pour valider ma première année de BTS SIO.</p>
       <ul class="coord revele" id="coord">
         <li data-type="email"><span>E-mail</span><a href="mailto:efbolosi@gmail.com" data-edit>efbolosi@gmail.com</a></li>
@@ -555,7 +603,7 @@
   function decorerImages(racine) {
     $$('img[data-image]', racine).forEach(img => {
       const b = element('button', 'bouton-image ui-edition', 'Changer l\'image', { contenteditable: 'false' });
-      b.onclick = () => choisirImage(img);
+      b.onclick = e => { e.preventDefault(); e.stopPropagation(); choisirImage(img); };
       img.parentElement.appendChild(b);
     });
   }
